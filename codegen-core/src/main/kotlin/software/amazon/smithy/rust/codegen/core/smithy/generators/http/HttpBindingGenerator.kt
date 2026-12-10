@@ -594,7 +594,7 @@ class HttpBindingGenerator(
         conditionalBlock(
             """
             // Empty vec in header is serialized as an empty string
-            if ${context.valueExpression.name}.is_empty() {
+            if (${context.valueExpression.asRef()}).is_empty() {
                 builder = builder.header("$headerName", "");
             } else {""",
             "}", conditional = serializeEmptyHeaders,
